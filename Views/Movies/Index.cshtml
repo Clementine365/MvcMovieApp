@@ -1,0 +1,64 @@
+﻿@model MvcMovie.Models.MovieGenreViewModel
+
+@{
+    ViewData["Title"] = "My Movies";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<form asp-action="Index" method="get" class="form-inline" style="margin-bottom:20px;">
+    <div style="margin-right:10px;">
+        <label>Title: </label>
+        <input asp-for="SearchString" class="form-control" style="padding:5px;" />
+    </div>
+
+    <div style="margin-right:10px;">
+        <label>Genre: </label>
+        <select asp-for="MovieGenre" asp-items="Model.Genres" class="form-control" style="padding:5px;">
+            <option value="">All</option>
+        </select>
+    </div>
+
+    <div style="margin-right:10px;">
+        <label>Year: </label>
+        <select asp-for="Year" asp-items="Model.Years" class="form-control" style="padding:5px;">
+            <option value="">All</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary" style="padding:5px;">Filter</button>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Release Date</th>
+            <th>Genre</th>
+            <th>Price</th>
+            <th>Rating</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Movies!)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.ReleaseDate.ToString("yyyy-MM-dd")</td>
+                <td>@item.Genre</td>
+                <td>@item.Price.ToString("C")</td>
+                <td>@item.Rating</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
